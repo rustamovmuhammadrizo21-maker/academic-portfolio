@@ -1,0 +1,20 @@
+# Ixtiyoriy: Supabase bepul loyihasi 1 hafta faolsiz qolsa "pause" bo'ladi.
+# Bu workflow har 3 kunda bazaga bitta kichik so'rov yuborib, uni uyg'oq saqlaydi.
+# GitHub repo → Settings → Secrets and variables → Actions ga
+#   SUPABASE_URL va SUPABASE_ANON_KEY ni qo'shing.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: '17 3 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -sf "${{ secrets.SUPABASE_URL }}/rest/v1/portfolio_items?select=id&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" > /dev/null

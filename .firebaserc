@@ -1,0 +1,13 @@
+{
+  "projects": {
+    "default": "mukhamamdrizos-portfolio"
+  },
+  "targets": {
+    "mukhamamdrizos-portfolio": {
+      "hosting": {
+        "main": ["mukhammadrizos-portfolio"],
+        "old": ["mukhamamdrizos-portfolio"]
+      }
+    }
+  }
+}

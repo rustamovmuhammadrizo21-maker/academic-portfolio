@@ -1,0 +1,12 @@
+{
+  "name": "Muhammadrizo Rustamov — Akademik Portfel",
+  "short_name": "M. Rustamov",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#080b0a",
+  "background_color": "#080b0a",
+  "display": "standalone",
+  "start_url": "/"
+}

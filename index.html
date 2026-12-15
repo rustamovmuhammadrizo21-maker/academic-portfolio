@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muhammadrizo Rustamov — Akademik Portfel</title>
+    <meta
+      name="description"
+      content="Muhammadrizo Rustamovning rasmiy akademik portfeli — ta'lim yo'li, dasturlash loyihalari, olimpiada yutuqlari, sertifikatlar va intellektual qiziqishlar."
+    />
+    <meta property="og:title" content="Muhammadrizo Rustamov — Akademik Portfel" />
+    <meta
+      property="og:description"
+      content="Akademik faoliyat, dasturlash loyihalari, yutuqlar va uzluksiz o'rganish yo'li."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Sayt belgisi (favicon) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#080b0a" />
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Anti-Flash Theme & Default Uzbek Language Script -->
+    <script>
+      (function () {
+        try {
+          var themeKey = 'mr-portfolio-theme';
+          var langKey = 'mr-portfolio-lang';
+
+          var savedTheme = localStorage.getItem(themeKey);
+          var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var activeTheme =
+            savedTheme === 'light' || savedTheme === 'dark'
+              ? savedTheme
+              : systemDark
+              ? 'dark'
+              : 'light';
+
+          document.documentElement.setAttribute('data-theme', activeTheme);
+          document.documentElement.style.colorScheme = activeTheme;
+
+          var savedLang = localStorage.getItem(langKey);
+          document.documentElement.lang = savedLang === 'en' ? 'en' : 'uz';
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.lang = 'uz';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
