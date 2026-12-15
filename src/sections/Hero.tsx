@@ -36,7 +36,7 @@ export const Hero: React.FC = () => {
   const highlights = (profile.featuredHighlights ?? []).filter((h) => l(h.value));
 
   return (
-    <section id="home" className="relative overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-36">
+    <section id="home" className="relative overflow-hidden pb-16 pt-24 sm:pb-20 sm:pt-36">
       <ParticlesBackground />
       <div
         aria-hidden="true"
@@ -44,7 +44,7 @@ export const Hero: React.FC = () => {
         style={{ background: 'radial-gradient(ellipse 60% 70% at 50% 100%, var(--accent-glow), transparent 70%)' }}
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:px-8">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:px-8">
         <div>
           {l(profile.location) && (
             <motion.p
@@ -110,12 +110,12 @@ export const Hero: React.FC = () => {
 
         {/* Rasm va qisqa ma'lumot */}
         <motion.div
-          className="mx-auto w-full max-w-[22rem]"
+          className="order-first mx-auto w-full max-w-[15rem] sm:max-w-[18rem] lg:order-none lg:max-w-[22rem]"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
         >
-          <div className="overflow-hidden rounded-[28px] border border-border-subtle bg-[var(--surface-card)] shadow-glass">
+          <div className="overflow-hidden rounded-[24px] border lg:rounded-[28px] border-border-subtle bg-[var(--surface-card)] shadow-glass">
             <div className="aspect-[4/5] w-full bg-[var(--surface-elevated)]">
               {profile.avatarUrl ? (
                 <img
@@ -131,7 +131,7 @@ export const Hero: React.FC = () => {
               )}
             </div>
             {highlights.length > 0 && (
-              <dl className="divide-y divide-border-subtle px-5 py-1">
+              <dl className="hidden divide-y divide-border-subtle px-5 py-1 lg:block">
                 {highlights.map((h) => (
                   <div key={h.id} className="py-3">
                     <dt className="text-xs text-text-secondary">{l(h.label)}</dt>

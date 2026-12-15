@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Code2, ExternalLink, Github, Star } from 'lucide-react';
+import { ArrowUpRight, Code2, ExternalLink, Github } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { usePortfolio } from '../hooks/usePortfolio';
 import { Section, Paragraphs } from '../components/ui/Section';
@@ -9,6 +9,15 @@ import { SpotlightCard } from '../components/motion/SpotlightCard';
 import { Modal } from '../components/ui/Modal';
 import { Badge } from '../components/ui/Badge';
 import type { ProjectCategory, ProjectItem } from '../types/portfolio';
+
+function hostOf(url?: string) {
+  if (!url) return '';
+  try {
+    return new URL(url).host.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
 
 const CATEGORIES: ProjectCategory[] = [
   'Computer Science',
@@ -93,35 +102,40 @@ export const Projects: React.FC = () => {
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
               transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
-              <SpotlightCard tilt padding="none" className="group flex h-full flex-col">
-                <div className="relative aspect-[16/9] overflow-hidden rounded-t-2xl border-b border-border-subtle">
+              <SpotlightCard padding="none" className="group flex h-full flex-col">
+                {/* Brauzer oynasi ko'rinishidagi sayt surati — bosilsa jonli sayt ochiladi */}
+                <div className="overflow-hidden rounded-t-2xl border-b border-border-subtle bg-[var(--surface-elevated)]">
+                  <div className="flex items-center gap-2 border-b border-border-subtle px-3 py-2">
+                    <span className="flex gap-1" aria-hidden="true">
+                      <span className="h-2 w-2 rounded-full bg-text-secondary/30" />
+                      <span className="h-2 w-2 rounded-full bg-text-secondary/30" />
+                      <span className="h-2 w-2 rounded-full bg-text-secondary/30" />
+                    </span>
+                    <span className="min-w-0 flex-1 truncate rounded-md bg-[var(--surface-card)] px-2 py-0.5 text-center text-xs text-text-secondary">
+                      {hostOf(project.liveDemoUrl || project.githubUrl) || l(project.title)}
+                    </span>
+                  </div>
                   {project.thumbnailUrl ? (
-                    <img
-                      src={project.thumbnailUrl}
-                      alt={l(project.title)}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    <a
+                      href={project.liveDemoUrl || project.githubUrl || undefined}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block aspect-[16/10] overflow-hidden"
+                      aria-label={`${l(project.title)} — ${t.projects.demo}`}
+                      tabIndex={project.liveDemoUrl || project.githubUrl ? 0 : -1}
+                    >
+                      <img
+                        src={project.thumbnailUrl}
+                        alt={l(project.title)}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    </a>
                   ) : (
-                    <div className="bg-grid relative flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--accent-soft)] via-transparent to-transparent opacity-100">
-                      <motion.span
-                        className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border-highlight)] bg-[var(--surface-glass-strong)] text-accent-primary shadow-emerald"
-                        whileHover={{ rotate: -8, scale: 1.1 }}
-                      >
-                        <Code2 className="h-6 w-6" />
-                      </motion.span>
+                    <div className="flex aspect-[16/10] items-center justify-center">
+                      <Code2 className="h-7 w-7 text-text-secondary/50" aria-hidden="true" />
                     </div>
                   )}
-                  <div className="absolute left-3 top-3 flex gap-1.5">
-                    <Badge variant="emerald">
-                      {t.projectCategories[project.category] ?? project.category}
-                    </Badge>
-                    {project.featured && (
-                      <Badge variant="neutral" icon={<Star className="h-3 w-3" />}>
-                        {t.projects.featured}
-                      </Badge>
-                    )}
-                  </div>
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">

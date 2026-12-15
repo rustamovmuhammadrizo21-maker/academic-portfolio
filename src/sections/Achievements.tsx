@@ -1,74 +1,77 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Medal, Trophy, Building2 } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
 import { useLanguage } from '../hooks/useLanguage';
 import { usePortfolio } from '../hooks/usePortfolio';
 import { Section } from '../components/ui/Section';
 import { SectionHeader } from '../components/ui/SectionHeader';
-import { SpotlightCard } from '../components/motion/SpotlightCard';
-import { Badge } from '../components/ui/Badge';
-import { fadeUpItem, Stagger } from '../components/motion/Reveal';
+import { Reveal } from '../components/motion/Reveal';
+import { Modal } from '../components/ui/Modal';
+import type { AchievementItem } from '../types/portfolio';
 
+/** Yutuqlar: yil bo'yicha guruhlangan ixcham ro'yxat (kartasiz). */
 export const Achievements: React.FC = () => {
   const { t, l } = useLanguage();
   const { achievements } = usePortfolio().data;
+  const [photo, setPhoto] = useState<AchievementItem | null>(null);
+
+  const groups = useMemo(() => {
+    const byYear = new Map<string, AchievementItem[]>();
+    for (const a of achievements) {
+      const year = (a.date || '').match(/\d{4}/)?.[0] ?? '';
+      byYear.set(year, [...(byYear.get(year) ?? []), a]);
+    }
+    return [...byYear.entries()].sort((x, y) => y[0].localeCompare(x[0]));
+  }, [achievements]);
+
   if (achievements.length === 0) return null;
 
   return (
     <Section id="achievements">
-      <SectionHeader
-        title={t.achievements.title}
-        subtitle={t.achievements.subtitle}
-      />
-      <Stagger className="grid gap-5 md:grid-cols-2" stagger={0.1}>
-        {achievements.map((a) => (
-          <motion.div key={a.id} variants={fadeUpItem}>
-            <SpotlightCard className="group h-full">
-              <div className="flex gap-5">
-                <motion.div
-                  className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-highlight)] bg-[var(--accent-soft)] text-accent-primary"
-                  initial={{ rotate: -20, scale: 0.6, opacity: 0 }}
-                  whileInView={{ rotate: 0, scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ type: 'spring', stiffness: 220, damping: 14, delay: 0.2 }}
-                  whileHover={{ rotate: [0, -12, 12, -6, 0], transition: { duration: 0.6 } }}
-                >
-                  <Trophy className="h-6 w-6" />
-                  <span className="absolute -inset-1 rounded-2xl bg-[var(--accent-glow)] opacity-0 blur-md transition-opacity group-hover:opacity-100" />
-                </motion.div>
-                <div className="min-w-0 flex-1">
-                  <div className="mb-2 flex flex-wrap items-center gap-2">
-                    <Badge variant="emerald">{t.achievementCategories[a.category] ?? a.category}</Badge>
-                    {a.date && <span className="text-xs tabular-nums text-text-secondary">{a.date}</span>}
-                  </div>
-                  <h3 className="text-lg font-semibold leading-snug text-text-primary">{l(a.title)}</h3>
-                  {l(a.issuerOrEvent) && (
-                    <p className="mt-1 flex items-center gap-1.5 text-sm text-text-secondary">
-                      <Building2 className="h-3.5 w-3.5" /> {l(a.issuerOrEvent)}
-                    </p>
-                  )}
-                  {l(a.distinction) && (
-                    <p className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-soft)] px-2.5 py-1 text-sm font-semibold text-accent-primary">
-                      <Medal className="h-4 w-4" /> {l(a.distinction)}
-                    </p>
-                  )}
-                  {l(a.description) && (
-                    <p className="mt-3 text-sm leading-relaxed text-text-secondary">{l(a.description)}</p>
-                  )}
-                </div>
-              </div>
-              {a.imageUrl && (
-                <img
-                  src={a.imageUrl}
-                  alt={l(a.title)}
-                  loading="lazy"
-                  className="mt-5 w-full rounded-xl border border-border-subtle object-cover"
-                />
-              )}
-            </SpotlightCard>
-          </motion.div>
+      <SectionHeader title={t.achievements.title} subtitle={t.achievements.subtitle} />
+      <div className="border-t border-border-subtle">
+        {groups.map(([year, items]) => (
+          <Reveal key={year || 'none'} className="grid gap-x-10 border-b border-border-subtle py-6 sm:grid-cols-[5rem_1fr]">
+            <p className="mb-3 text-2xl font-bold tabular-nums text-text-primary sm:mb-0 sm:pt-0.5 sm:text-xl">{year}</p>
+            <ul className="space-y-5">
+              {items.map((a) => {
+                const meta = [l(a.issuerOrEvent), l(a.description)].filter(Boolean);
+                return (
+                  <li key={a.id} className="flex items-start gap-4">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-base font-semibold leading-snug text-text-primary sm:text-[17px]">
+                        {l(a.title)}
+                        {l(a.distinction) && (
+                          <span className="ml-2 inline-block whitespace-nowrap text-sm font-semibold text-accent-primary">
+                            — {l(a.distinction)}
+                          </span>
+                        )}
+                      </h3>
+                      {meta.length > 0 && (
+                        <p className="mt-1 max-w-[65ch] text-sm leading-relaxed text-text-secondary">{meta.join(' · ')}</p>
+                      )}
+                    </div>
+                    {a.imageUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setPhoto(a)}
+                        className="shrink-0 overflow-hidden rounded-lg border border-border-subtle transition-colors hover:border-border-highlight"
+                        aria-label={l(a.title)}
+                      >
+                        <img src={a.imageUrl} alt="" loading="lazy" className="h-14 w-20 object-cover" />
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </Reveal>
         ))}
-      </Stagger>
+      </div>
+
+      <Modal isOpen={Boolean(photo)} onClose={() => setPhoto(null)} title={photo ? l(photo.title) : ''} closeLabel={t.nav.close}>
+        {photo?.imageUrl && (
+          <img src={photo.imageUrl} alt={l(photo.title)} className="max-h-[70vh] w-full rounded-xl object-contain" />
+        )}
+      </Modal>
     </Section>
   );
 };
