@@ -14,6 +14,13 @@ export interface ProfileHighlight {
   value: LocalizedText;
 }
 
+/** Bosh sahifadagi asosiy faktlar: masalan "7.5" — "IELTS Academic" */
+export interface KeyFact {
+  id: string;
+  value: string;
+  label: LocalizedText;
+}
+
 export interface ProfileData {
   fullName: LocalizedText;
   headline: LocalizedText;
@@ -25,6 +32,7 @@ export interface ProfileData {
   location: LocalizedText;
   avatarUrl: string;
   featuredHighlights: ProfileHighlight[];
+  keyFacts?: KeyFact[];
   updatedAt?: string;
 }
 

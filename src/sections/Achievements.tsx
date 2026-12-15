@@ -17,10 +17,8 @@ export const Achievements: React.FC = () => {
   return (
     <Section id="achievements">
       <SectionHeader
-        eyebrow={t.achievements.eyebrow}
         title={t.achievements.title}
         subtitle={t.achievements.subtitle}
-        icon={<Trophy className="h-3.5 w-3.5" />}
       />
       <Stagger className="grid gap-5 md:grid-cols-2" stagger={0.1}>
         {achievements.map((a) => (
@@ -41,7 +39,7 @@ export const Achievements: React.FC = () => {
                 <div className="min-w-0 flex-1">
                   <div className="mb-2 flex flex-wrap items-center gap-2">
                     <Badge variant="emerald">{t.achievementCategories[a.category] ?? a.category}</Badge>
-                    {a.date && <span className="font-mono text-xs text-text-secondary">{a.date}</span>}
+                    {a.date && <span className="text-xs tabular-nums text-text-secondary">{a.date}</span>}
                   </div>
                   <h3 className="text-lg font-semibold leading-snug text-text-primary">{l(a.title)}</h3>
                   {l(a.issuerOrEvent) && (

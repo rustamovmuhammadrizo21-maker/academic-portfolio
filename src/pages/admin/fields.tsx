@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { FileText, ImagePlus, Languages, Loader2, Plus, Trash2, UploadCloud, X } from 'lucide-react';
 import type { LocalizedText } from '../../types/i18n';
-import type { ProfileHighlight } from '../../types/portfolio';
+import type { KeyFact, ProfileHighlight } from '../../types/portfolio';
 import type { Field } from './schemas';
 import { uploadFile } from '../../services/portfolioService';
 import { INTEREST_ICON_NAMES, getInterestIcon } from '../../components/social/icons';
@@ -272,6 +272,40 @@ const HighlightsInput: React.FC<{ value: ProfileHighlight[] | undefined; onChang
   );
 };
 
+const KeyFactsInput: React.FC<{ value: KeyFact[] | undefined; onChange: (v: KeyFact[]) => void }> = ({
+  value,
+  onChange,
+}) => {
+  const list = value ?? [];
+  const update = (i: number, patch: Partial<KeyFact>) =>
+    onChange(list.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  return (
+    <div className="space-y-3">
+      {list.map((f, i) => (
+        <div key={f.id} className="rounded-xl border border-border-subtle p-3">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-xs text-text-secondary">#{i + 1}</span>
+            <button type="button" onClick={() => onChange(list.filter((_, j) => j !== i))} className="text-text-secondary hover:text-red-400" aria-label="O'chirish">
+              <Trash2 className="h-4 w-4" />
+            </button>
+          </div>
+          <p className="mb-1 text-xs text-text-secondary">Raqam yoki qisqa qiymat (masalan: 7.5, 6×, 4.96)</p>
+          <input className="input-field" value={f.value} onChange={(e) => update(i, { value: e.target.value })} />
+          <p className="mb-1 mt-2 text-xs text-text-secondary">Izoh</p>
+          <LocalizedInput value={f.label} onChange={(label) => update(i, { label })} />
+        </div>
+      ))}
+      <button
+        type="button"
+        onClick={() => onChange([...list, { id: newId('fact'), value: '', label: { uz: '', en: '' } }])}
+        className="inline-flex items-center gap-1 rounded-lg border border-border-subtle px-3 py-1.5 text-xs text-text-secondary hover:border-border-highlight hover:text-accent-primary"
+      >
+        <Plus className="h-3.5 w-3.5" /> Qo'shish
+      </button>
+    </div>
+  );
+};
+
 export const FieldRenderer: React.FC<{
   field: Field;
   data: Obj;
@@ -356,6 +390,9 @@ export const FieldRenderer: React.FC<{
       break;
     case 'highlights':
       control = <HighlightsInput value={value as ProfileHighlight[]} onChange={set} />;
+      break;
+    case 'keyFacts':
+      control = <KeyFactsInput value={value as KeyFact[]} onChange={set} />;
       break;
     case 'image':
     case 'pdf':

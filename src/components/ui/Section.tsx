@@ -7,7 +7,7 @@ interface SectionProps {
 }
 
 export const Section: React.FC<SectionProps> = ({ id, children, className = '' }) => (
-  <section id={id} className={`relative scroll-mt-24 py-20 sm:py-28 ${className}`}>
+  <section id={id} className={`relative scroll-mt-24 py-16 sm:py-20 ${className}`}>
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">{children}</div>
   </section>
 );

@@ -34,6 +34,15 @@ export const initialData: PortfolioDataBundle = {
       uz: "Kelajakdagi asosiy maqsadim — nufuzli xalqaro universitetda tahsil olib, Computer Science sohasida chuqur bilim va mustahkam akademik poydevor shakllantirish. Ayniqsa, sun'iy intellekt, algoritmlar va kiberxavfsizlik kabi yo'nalishlarda izlanish olib borish hamda zamonaviy texnologiyalarni chuqur o'rganishni istayman.\n\nShuningdek, xalqaro akademik muhitda tajriba orttirish, ilmiy tadqiqotlarda qatnashish va o'z bilimlarimni real muammolarni hal qilishga yo'naltirishni maqsad qilganman.\n\nUzoq muddatli istiqbolda innovatsion loyihalar yaratish, texnologik rivojlanishga hissa qo'shish va bilimlarim orqali jamiyat uchun foydali yechimlar ishlab chiqishni istayman.",
       en: 'My primary ambition is to pursue higher education at a prestigious international university and establish a strong academic foundation in Computer Science. I am particularly interested in exploring artificial intelligence, algorithms, and cybersecurity while developing a deeper understanding of emerging technologies.\n\nI also aspire to gain experience in an international academic environment, participate in research initiatives, and apply my knowledge to solving real-world challenges.\n\nIn the long term, I hope to develop innovative projects, contribute to technological advancement, and create meaningful solutions that benefit society.',
     },
+    keyFacts: [
+      { id: 'fact-ielts', value: '7.5', label: { uz: 'IELTS Academic', en: 'IELTS Academic' } },
+      {
+        id: 'fact-olympiads',
+        value: '6×',
+        label: { uz: "Olimpiadalarda 1-o'rin", en: 'Olympiad first places' },
+      },
+      { id: 'fact-gpa', value: '4.96', label: { uz: "O'rtacha baho (GPA)", en: 'GPA' } },
+    ],
     featuredHighlights: [
       {
         id: 'hl-1',
@@ -172,8 +181,8 @@ export const initialData: PortfolioDataBundle = {
       title: { uz: 'Kompyuter fanlari', en: 'Computer Science' },
       iconName: 'Cpu',
       summary: {
-        uz: 'Algoritmik murakkablik, hisoblash nazariyasi va samarali dasturiy arxitekturalar.',
-        en: 'Algorithmic complexity, computational theory, and scalable software architectures.',
+        uz: "Masalani tez va to'g'ri yechadigan algoritm yozishni, dastur ichida aslida nima bo'layotganini tushunishni yoqtiraman.",
+        en: 'I like writing algorithms that solve a problem quickly and correctly, and understanding what actually happens inside a program.',
       },
       focusTopics: [
         { uz: 'Algoritmlar', en: 'Algorithms' },
@@ -188,8 +197,8 @@ export const initialData: PortfolioDataBundle = {
       title: { uz: "Sun'iy intellekt (Machine Learning)", en: 'Machine Learning' },
       iconName: 'Brain',
       summary: {
-        uz: "Statistik modellashtirish, neyron tarmoqlar va ma'lumotlarga asoslangan intellektual tizimlar.",
-        en: 'Statistical modeling, neural architectures, and data-driven intelligent systems.',
+        uz: "Kompyuter ma'lumotlardan qanday o'rganishini tushunmoqchiman — LERAI sun'iy intellekt olimpiadasi ham aynan shu mavzuda edi.",
+        en: 'I want to understand how computers learn from data — the LERAI AI olympiad was about exactly this.',
       },
       focusTopics: [
         { uz: 'Neyron tarmoqlar', en: 'Neural Networks' },
@@ -203,8 +212,8 @@ export const initialData: PortfolioDataBundle = {
       title: { uz: 'Kiberxavfsizlik', en: 'Cybersecurity' },
       iconName: 'Shield',
       summary: {
-        uz: 'Kriptografiya, tarmoq xavfsizligi va zamonaviy axborot himoyasi protokollari.',
-        en: 'Cryptography, network defense, and modern information security protocols.',
+        uz: "Ma'lumotlar qanday himoyalanishi va shifrlash qanday ishlashi menga qiziq.",
+        en: 'I am curious how data is protected and how encryption works.',
       },
       focusTopics: [
         { uz: 'Kriptografiya', en: 'Cryptography' },
@@ -218,8 +227,8 @@ export const initialData: PortfolioDataBundle = {
       title: { uz: 'Matematika', en: 'Mathematics' },
       iconName: 'Sigma',
       summary: {
-        uz: 'Diskret matematika, ehtimollar nazariyasi, chiziqli algebra va mantiqiy isbotlar.',
-        en: 'Discrete mathematics, probability theory, linear algebra, and formal proofs.',
+        uz: "Dasturlashdagi ko'p masalalar matematikaga tayanadi, shuning uchun kombinatorika, ehtimollar va isbotlar bilan shug'ullanishni yoqtiraman.",
+        en: 'Many programming problems rest on maths, so I enjoy combinatorics, probability and proofs.',
       },
       focusTopics: [
         { uz: 'Diskret matematika', en: 'Discrete Math' },
@@ -233,8 +242,8 @@ export const initialData: PortfolioDataBundle = {
       title: { uz: 'Psixologiya', en: 'Psychology' },
       iconName: 'BookOpen',
       summary: {
-        uz: "Kognitiv psixologiya, o'rganish mexanizmlari va inson qaror qabul qilish jarayonlari.",
-        en: 'Cognitive psychology, learning mechanisms, and human decision-making processes.',
+        uz: "Odamlar qanday o'rganishi va qaror qabul qilishi menga qiziq — bu o'z o'qishimni yaxshiroq tashkil qilishga yordam beradi.",
+        en: 'I am interested in how people learn and make decisions — it helps me organise my own studying better.',
       },
       focusTopics: [
         { uz: 'Kognitiv fanlar', en: 'Cognitive Science' },
@@ -248,8 +257,8 @@ export const initialData: PortfolioDataBundle = {
       title: { uz: 'Astronomiya', en: 'Astronomy' },
       iconName: 'Telescope',
       summary: {
-        uz: 'Astrofizika asoslari, kosmologiya va koinot tuzilishini ilmiy kuzatish.',
-        en: 'Foundations of astrophysics, cosmology, and scientific observation of the cosmos.',
+        uz: "Koinot qanday tuzilgani haqida o'qishni va kuzatishni yoqtiraman.",
+        en: 'I enjoy reading about and observing how the universe is structured.',
       },
       focusTopics: [
         { uz: 'Astrofizika', en: 'Astrophysics' },

@@ -40,7 +40,7 @@ export const HomePage: React.FC = () => {
 
   useEffect(() => {
     const name = l(data.profile.fullName);
-    document.title = `${name} — ${language === 'uz' ? 'Akademik Portfel' : 'Academic Portfolio'}`;
+    document.title = `${name} — ${language === 'uz' ? 'Akademik portfolio' : 'Academic portfolio'}`;
   }, [data.profile.fullName, language, l]);
 
   // URL dagi #bo'lim ga sahifa yuklanganda o'tish

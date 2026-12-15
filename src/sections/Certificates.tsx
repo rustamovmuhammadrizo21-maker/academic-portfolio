@@ -20,10 +20,8 @@ export const Certificates: React.FC = () => {
   return (
     <Section id="certificates">
       <SectionHeader
-        eyebrow={t.certificates.eyebrow}
         title={t.certificates.title}
         subtitle={t.certificates.subtitle}
-        icon={<ScrollText className="h-3.5 w-3.5" />}
       />
 
       <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -71,7 +69,7 @@ export const Certificates: React.FC = () => {
                     </Badge>
                   )}
                   {c.credentialId && (
-                    <span className="font-mono text-[11px] text-text-secondary">
+                    <span className="text-xs text-text-secondary">
                       {t.certificates.id}: {c.credentialId}
                     </span>
                   )}
@@ -131,7 +129,7 @@ export const Certificates: React.FC = () => {
               )}
               {open.issueDate && <span>• {open.issueDate}</span>}
               {open.credentialId && (
-                <span className="font-mono">
+                <span className="tabular-nums">
                   • {t.certificates.id}: {open.credentialId}
                 </span>
               )}

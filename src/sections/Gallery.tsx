@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Camera, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { usePortfolio } from '../hooks/usePortfolio';
 import { Section } from '../components/ui/Section';
@@ -42,10 +42,8 @@ export const Gallery: React.FC = () => {
   return (
     <Section id="gallery">
       <SectionHeader
-        eyebrow={t.gallery.eyebrow}
         title={t.gallery.title}
         subtitle={t.gallery.subtitle}
-        icon={<Camera className="h-3.5 w-3.5" />}
       />
 
       <div className="columns-2 gap-4 md:columns-3 [&>*]:mb-4">
@@ -73,7 +71,7 @@ export const Gallery: React.FC = () => {
             {(l(photo.caption) || photo.date) && (
               <span className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3 pt-10 text-left opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                 {l(photo.caption) && <span className="block text-sm font-medium text-white">{l(photo.caption)}</span>}
-                {photo.date && <span className="font-mono text-[11px] text-emerald-300">{photo.date}</span>}
+                {photo.date && <span className="text-xs text-emerald-300">{photo.date}</span>}
               </span>
             )}
           </motion.button>
@@ -144,7 +142,7 @@ export const Gallery: React.FC = () => {
                 {(l(current.caption) || current.date) && (
                   <figcaption className="mt-3 text-center text-sm text-white/85">
                     {l(current.caption)}
-                    {current.date && <span className="ml-2 font-mono text-xs text-emerald-300">{current.date}</span>}
+                    {current.date && <span className="ml-2 text-xs tabular-nums text-emerald-300">{current.date}</span>}
                   </figcaption>
                 )}
               </motion.figure>

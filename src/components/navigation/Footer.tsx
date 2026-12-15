@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
-import { ArrowUp, Lock } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowUp } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { usePortfolio } from '../../hooks/usePortfolio';
 import { SOCIAL_ICONS, normalizeSocialUrl } from '../social/icons';
@@ -41,13 +40,7 @@ export const Footer: React.FC = () => {
           <p className="text-sm text-text-secondary">
             © {new Date().getFullYear()} {l(data.profile.fullName)}. {t.footer.rights}
           </p>
-          <p className="font-mono text-[11px] text-text-secondary/70">{t.footer.built}</p>
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-text-secondary/50 transition-colors hover:text-accent-primary"
-          >
-            <Lock className="h-3 w-3" /> Admin
-          </Link>
+          <p className="text-xs text-text-secondary/80">{t.footer.built}</p>
         </div>
       </footer>
 

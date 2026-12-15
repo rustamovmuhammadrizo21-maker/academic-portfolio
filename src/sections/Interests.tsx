@@ -1,14 +1,12 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Lightbulb } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { usePortfolio } from '../hooks/usePortfolio';
 import { Section } from '../components/ui/Section';
 import { SectionHeader } from '../components/ui/SectionHeader';
-import { SpotlightCard } from '../components/motion/SpotlightCard';
-import { scaleInItem, Stagger } from '../components/motion/Reveal';
+import { Reveal } from '../components/motion/Reveal';
 import { getInterestIcon } from '../components/social/icons';
 
+/** Qiziqishlar: kartasiz, ikki ustunli ixcham ro'yxat. */
 export const Interests: React.FC = () => {
   const { t, l } = useLanguage();
   const { interests } = usePortfolio().data;
@@ -16,48 +14,29 @@ export const Interests: React.FC = () => {
 
   return (
     <Section id="interests">
-      <SectionHeader
-        eyebrow={t.interests.eyebrow}
-        title={t.interests.title}
-        subtitle={t.interests.subtitle}
-        icon={<Lightbulb className="h-3.5 w-3.5" />}
-      />
-      <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
-        {interests.map((item) => {
-          const Icon = getInterestIcon(item.iconName);
-          return (
-            <motion.div key={item.id} variants={scaleInItem}>
-              <SpotlightCard className="group h-full">
-                <motion.div
-                  className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border-highlight)] bg-[var(--accent-soft)] text-accent-primary transition-shadow duration-300 group-hover:shadow-emerald"
-                  whileHover={{ y: -4, rotate: -6 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 14 }}
-                >
-                  <Icon className="h-5 w-5 transition-transform duration-500 group-hover:scale-110" />
-                </motion.div>
-                <h3 className="mb-2 text-lg font-semibold text-text-primary">{l(item.title)}</h3>
-                <p className="mb-4 text-sm leading-relaxed text-text-secondary">{l(item.summary)}</p>
-                {item.focusTopics?.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {item.focusTopics.map((topic, i) => (
-                      <motion.span
-                        key={i}
-                        className="rounded-md border border-border-subtle bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[11px] text-text-secondary transition-colors group-hover:border-[var(--border-highlight)] group-hover:text-accent-primary"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.3 + i * 0.06 }}
-                      >
-                        {l(topic)}
-                      </motion.span>
-                    ))}
-                  </div>
-                )}
-              </SpotlightCard>
-            </motion.div>
-          );
-        })}
-      </Stagger>
+      <SectionHeader title={t.interests.title} subtitle={t.interests.subtitle} />
+      <Reveal>
+        <ul className="grid gap-x-12 border-t border-border-subtle md:grid-cols-2">
+          {interests.map((item) => {
+            const Icon = getInterestIcon(item.iconName);
+            const topics = (item.focusTopics ?? []).map((x) => l(x)).filter(Boolean);
+            return (
+              <li key={item.id} className="flex gap-4 border-b border-border-subtle py-5">
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" aria-hidden="true" />
+                <div className="min-w-0">
+                  <h3 className="text-base font-semibold text-text-primary">{l(item.title)}</h3>
+                  {l(item.summary) && (
+                    <p className="mt-1 max-w-[60ch] text-sm leading-relaxed text-text-secondary">{l(item.summary)}</p>
+                  )}
+                  {topics.length > 0 && (
+                    <p className="mt-2 text-[13px] text-text-secondary/80">{topics.join(' · ')}</p>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </Reveal>
     </Section>
   );
 };

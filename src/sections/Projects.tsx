@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Code2, ExternalLink, FolderGit2, Github, Star } from 'lucide-react';
+import { ArrowUpRight, Code2, ExternalLink, Github, Star } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { usePortfolio } from '../hooks/usePortfolio';
 import { Section, Paragraphs } from '../components/ui/Section';
@@ -41,10 +41,8 @@ export const Projects: React.FC = () => {
   return (
     <Section id="projects">
       <SectionHeader
-        eyebrow={t.projects.eyebrow}
         title={t.projects.title}
         subtitle={t.projects.subtitle}
-        icon={<FolderGit2 className="h-3.5 w-3.5" />}
       />
 
       {usedCategories.length > 1 && (
@@ -138,7 +136,7 @@ export const Projects: React.FC = () => {
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-md border border-border-subtle bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[11px] text-text-secondary"
+                          className="rounded-md border border-border-subtle bg-[var(--surface-elevated)] px-2 py-0.5 text-xs text-text-secondary"
                         >
                           {tech}
                         </span>
@@ -202,7 +200,7 @@ export const Projects: React.FC = () => {
             </div>
             {selected.technologies?.length > 0 && (
               <div>
-                <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-text-secondary">
+                <p className="mb-2 text-[13px] font-medium text-text-secondary">
                   {t.projects.technologies}
                 </p>
                 <div className="flex flex-wrap gap-1.5">

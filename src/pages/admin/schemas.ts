@@ -13,7 +13,8 @@ export type Field =
   | { key: string; label: string; type: 'image'; folder: string; hint?: string }
   | { key: string; label: string; type: 'pdf'; folder: string; hint?: string }
   | { key: string; label: string; type: 'icon'; hint?: string }
-  | { key: string; label: string; type: 'highlights'; hint?: string };
+  | { key: string; label: string; type: 'highlights'; hint?: string }
+  | { key: string; label: string; type: 'keyFacts'; hint?: string };
 
 export interface CollectionSchema {
   key: CollectionKey;
@@ -33,6 +34,12 @@ export const PROFILE_FIELDS: Field[] = [
   { key: 'headline', label: 'Sarlavha (ism ostidagi yashil yozuv)', type: 'localized' },
   { key: 'location', label: 'Manzil', type: 'localized' },
   { key: 'shortBio', label: 'Qisqa tanishtiruv (bosh sahifa)', type: 'localized', multiline: true, rows: 4 },
+  {
+    key: 'keyFacts',
+    label: 'Asosiy faktlar (ism ostidagi raqamlar)',
+    type: 'keyFacts',
+    hint: "3 tasi eng chiroyli chiqadi. Masalan: 7.5 — IELTS Academic.",
+  },
   { key: 'featuredHighlights', label: 'Asosiy ma’lumotlar (rasm ostidagi karta)', type: 'highlights' },
   { key: 'fullBiography', label: 'Biografiya', type: 'localized', multiline: true, rows: 8, hint: "Paragraflarni bo'sh qator bilan ajrating." },
   { key: 'academicJourney', label: "Akademik yo'l", type: 'localized', multiline: true, rows: 8 },

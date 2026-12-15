@@ -31,9 +31,10 @@ const uz = {
   },
   about: {
     eyebrow: 'Men haqimda',
-    title: "Akademik qarashlar va intellektual yo'nalish",
-    subtitle:
-      "Bilimga chanqoqlik, tizimli fikrlash va uzluksiz rivojlanish tamoyillariga asoslangan shaxsiy yo'l.",
+    title: 'Men haqimda',
+    subtitle: '',
+    readMore: "Davomini o'qish",
+    readLess: "Qisqartirish",
     biography: 'Biografiya',
     journey: "Akademik yo'l",
     philosophy: 'Shaxsiy falsafa',
@@ -41,16 +42,16 @@ const uz = {
   },
   education: {
     eyebrow: "Ta'lim",
-    title: "Ta'lim tarixi va akademik bosqichlar",
-    subtitle: "O'quv muassasalari, asosiy yo'nalishlar va erishilgan akademik natijalar.",
+    title: "Ta'lim",
+    subtitle: '',
     present: 'Hozirgacha',
     grade: "Ko'rsatkich",
     milestones: 'Asosiy bosqichlar',
   },
   projects: {
     eyebrow: 'Loyihalar',
-    title: 'Dasturlash va texnologik loyihalar',
-    subtitle: "Amaliy muammolarni hal qilishga qaratilgan dasturiy va tadqiqot ishlari.",
+    title: 'Loyihalar',
+    subtitle: "O'zim yaratgan va hozir ham ishlab turgan saytlar.",
     all: 'Barchasi',
     featured: 'Tanlangan',
     code: 'GitHub kod',
@@ -68,8 +69,8 @@ const uz = {
   },
   achievements: {
     eyebrow: 'Yutuqlar',
-    title: 'Akademik yutuqlar va olimpiadalar',
-    subtitle: "Fan olimpiadalari, musobaqalar va ilmiy-intellektual e'tiroflar.",
+    title: 'Yutuqlar',
+    subtitle: '',
   },
   achievementCategories: {
     Olympiad: 'Olimpiada',
@@ -79,8 +80,8 @@ const uz = {
   },
   skills: {
     eyebrow: "Ko'nikmalar",
-    title: "Texnik va akademik ko'nikmalar",
-    subtitle: "Dasturlash tillari, vositalar, ilmiy ko'nikmalar va til bilish darajasi.",
+    title: "Ko'nikmalar",
+    subtitle: '',
   },
   skillCategories: {
     'Programming Languages': 'Dasturlash tillari',
@@ -91,8 +92,8 @@ const uz = {
   },
   certificates: {
     eyebrow: 'Sertifikatlar',
-    title: 'Sertifikatlar va rasmiy hujjatlar',
-    subtitle: "Kurslar, olimpiadalar va malaka dasturlari bo'yicha olingan hujjatlar.",
+    title: 'Sertifikatlar',
+    subtitle: '',
     view: "Sertifikatni ko'rish",
     pdf: 'PDF ni ochish',
     verify: 'Tasdiqlash havolasi',
@@ -101,19 +102,18 @@ const uz = {
   },
   gallery: {
     eyebrow: 'Galereya',
-    title: 'Hayotimdan lavhalar',
-    subtitle: "Tadbirlar, musobaqalar va esda qolarli lahzalar.",
+    title: 'Galereya',
+    subtitle: '',
   },
   interests: {
     eyebrow: 'Qiziqishlar',
-    title: 'Ilmiy va intellektual qiziqishlar',
-    subtitle: "Chuqur o'rganilayotgan fan sohalari va tadqiqot yo'nalishlari.",
+    title: 'Qiziqishlarim',
+    subtitle: '',
   },
   contact: {
     eyebrow: 'Aloqa',
-    title: "Bog'lanish va rasmiy profillar",
-    subtitle:
-      "Hamkorlik, akademik takliflar va muloqot uchun quyidagi platformalar orqali to'g'ridan-to'g'ri bog'lanishingiz mumkin.",
+    title: "Bog'lanish",
+    subtitle: "Savol, taklif yoki hamkorlik bo'yicha quyidagi manzillar orqali yozing.",
     open: 'Profilni ochish',
     email: 'Xat yuborish',
     copy: 'Nusxalash',
@@ -162,9 +162,10 @@ const en: Translation = {
   },
   about: {
     eyebrow: 'About me',
-    title: 'Academic outlook and intellectual direction',
-    subtitle:
-      'A personal path built on curiosity, systematic thinking and continuous growth.',
+    title: 'About me',
+    subtitle: '',
+    readMore: 'Read more',
+    readLess: 'Show less',
     biography: 'Biography',
     journey: 'Academic journey',
     philosophy: 'Personal philosophy',
@@ -172,16 +173,16 @@ const en: Translation = {
   },
   education: {
     eyebrow: 'Education',
-    title: 'Educational history and milestones',
-    subtitle: 'Institutions, fields of study and academic results.',
+    title: 'Education',
+    subtitle: '',
     present: 'Present',
     grade: 'Grade',
     milestones: 'Key milestones',
   },
   projects: {
     eyebrow: 'Projects',
-    title: 'Programming and technology projects',
-    subtitle: 'Software and research work focused on solving real problems.',
+    title: 'Projects',
+    subtitle: 'Websites I built that are live and in use.',
     all: 'All',
     featured: 'Featured',
     code: 'GitHub code',
@@ -199,8 +200,8 @@ const en: Translation = {
   },
   achievements: {
     eyebrow: 'Achievements',
-    title: 'Academic achievements and olympiads',
-    subtitle: 'Science olympiads, competitions and intellectual recognitions.',
+    title: 'Achievements',
+    subtitle: '',
   },
   achievementCategories: {
     Olympiad: 'Olympiad',
@@ -210,8 +211,8 @@ const en: Translation = {
   },
   skills: {
     eyebrow: 'Skills',
-    title: 'Technical and academic skills',
-    subtitle: 'Programming languages, tools, academic skills and language proficiency.',
+    title: 'Skills',
+    subtitle: '',
   },
   skillCategories: {
     'Programming Languages': 'Programming Languages',
@@ -222,8 +223,8 @@ const en: Translation = {
   },
   certificates: {
     eyebrow: 'Certificates',
-    title: 'Certificates and official documents',
-    subtitle: 'Credentials earned from courses, olympiads and training programs.',
+    title: 'Certificates',
+    subtitle: '',
     view: 'View certificate',
     pdf: 'Open PDF',
     verify: 'Verification link',
@@ -232,19 +233,18 @@ const en: Translation = {
   },
   gallery: {
     eyebrow: 'Gallery',
-    title: 'Moments from my journey',
-    subtitle: 'Events, competitions and memorable moments.',
+    title: 'Gallery',
+    subtitle: '',
   },
   interests: {
     eyebrow: 'Interests',
-    title: 'Scientific and intellectual interests',
-    subtitle: 'Fields of study and research directions I explore in depth.',
+    title: 'Interests',
+    subtitle: '',
   },
   contact: {
     eyebrow: 'Contact',
-    title: 'Get in touch and official profiles',
-    subtitle:
-      'For collaboration, academic opportunities or a conversation, reach me directly through these platforms.',
+    title: 'Get in touch',
+    subtitle: 'For questions, ideas or collaboration, reach me through any of these.',
     open: 'Open profile',
     email: 'Send email',
     copy: 'Copy',

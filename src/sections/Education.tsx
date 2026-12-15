@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Award, CalendarDays, GraduationCap, MapPin, CheckCircle2 } from 'lucide-react';
+import { Award, CalendarDays, MapPin, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { usePortfolio } from '../hooks/usePortfolio';
 import { Section } from '../components/ui/Section';
@@ -21,10 +21,8 @@ export const Education: React.FC = () => {
   return (
     <Section id="education">
       <SectionHeader
-        eyebrow={t.education.eyebrow}
         title={t.education.title}
         subtitle={t.education.subtitle}
-        icon={<GraduationCap className="h-3.5 w-3.5" />}
       />
 
       <ol ref={listRef} className="relative ml-3 space-y-8 sm:ml-5">
@@ -72,7 +70,7 @@ export const Education: React.FC = () => {
                   <p className="mt-4 inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-[var(--surface-elevated)] px-3 py-1.5 text-sm">
                     <Award className="h-4 w-4 text-accent-primary" />
                     <span className="text-text-secondary">{t.education.grade}:</span>
-                    <span className="font-mono font-semibold text-text-primary">{item.gradeOrGpa}</span>
+                    <span className="font-semibold tabular-nums text-text-primary">{item.gradeOrGpa}</span>
                   </p>
                 )}
 
@@ -82,7 +80,7 @@ export const Education: React.FC = () => {
 
                 {item.milestones?.filter((m) => l(m)).length > 0 && (
                   <div className="mt-5">
-                    <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-text-secondary">
+                    <p className="mb-2 text-[13px] font-medium text-text-secondary">
                       {t.education.milestones}
                     </p>
                     <ul className="space-y-1.5">

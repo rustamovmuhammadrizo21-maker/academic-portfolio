@@ -79,12 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({ items, name }) => {
             >
               <GraduationCap className="h-[18px] w-[18px]" />
             </motion.span>
-            <span className="flex flex-col leading-tight">
-              <span className="max-w-[9.5rem] truncate font-sans text-sm font-semibold text-text-primary sm:max-w-none">{name}</span>
-              <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-accent-primary sm:block">
-                Academic Portfolio
-              </span>
-            </span>
+            <span className="max-w-[9.5rem] truncate text-[15px] font-semibold text-text-primary sm:max-w-none">{name}</span>
           </a>
 
           <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Asosiy">
@@ -119,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({ items, name }) => {
                   key={lang}
                   type="button"
                   onClick={() => setLanguage(lang)}
-                  className={`relative z-[1] rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold uppercase transition-colors ${
+                  className={`relative z-[1] rounded-lg px-2.5 py-1 text-xs font-semibold uppercase transition-colors ${
                     language === lang ? 'text-[var(--accent-contrast-text)]' : 'text-text-secondary hover:text-text-primary'
                   }`}
                   aria-pressed={language === lang}
@@ -184,7 +179,7 @@ export const Navbar: React.FC<NavbarProps> = ({ items, name }) => {
               className="absolute right-0 top-0 flex h-full w-[78%] max-w-xs flex-col border-l border-border-subtle bg-[var(--surface-glass-strong)] p-5 backdrop-blur-xl"
             >
               <div className="mb-6 flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent-primary">
+                <span className="text-sm font-semibold text-text-primary">
                   {t.nav.menu}
                 </span>
                 <button
@@ -202,7 +197,7 @@ export const Navbar: React.FC<NavbarProps> = ({ items, name }) => {
                 animate="show"
                 variants={{ hidden: {}, show: { transition: { staggerChildren: 0.045, delayChildren: 0.08 } } }}
               >
-                {items.map((item, i) => (
+                {items.map((item) => (
                   <motion.li
                     key={item.id}
                     variants={{ hidden: { x: 30, opacity: 0 }, show: { x: 0, opacity: 1 } }}
@@ -216,9 +211,6 @@ export const Navbar: React.FC<NavbarProps> = ({ items, name }) => {
                           : 'text-text-secondary hover:text-text-primary'
                       }`}
                     >
-                      <span className="font-mono text-[10px] text-accent-primary/70">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
                       {t.nav[item.labelKey]}
                     </a>
                   </motion.li>
