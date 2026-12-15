@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
-import { GraduationCap, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import { MrLogo } from '../ui/MrLogo';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useTheme } from '../../hooks/useTheme';
 import { useActiveSection } from '../../hooks/useActiveSection';
@@ -73,12 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({ items, name }) => {
           }`}
         >
           <a href="#home" onClick={go('home')} className="group flex items-center gap-2.5">
-            <motion.span
-              whileHover={{ rotate: -8, scale: 1.06 }}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-highlight)] bg-[var(--accent-soft)] text-accent-primary"
-            >
-              <GraduationCap className="h-[18px] w-[18px]" />
-            </motion.span>
+            <MrLogo size={38} />
             <span className="max-w-[9.5rem] truncate text-[15px] font-semibold text-text-primary sm:max-w-none">{name}</span>
           </a>
 
