@@ -4,13 +4,11 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Copy, Database, Lock, LogOut, ShieldAlert } from 'lucide-react';
 import { AuthProvider, useAuth } from '../../hooks/useAuth';
 import { isSupabaseConfigured } from '../../lib/supabase';
-import { AmbientBackground } from '../../components/ui/AmbientBackground';
 import { EmeraldButton } from '../../components/ui/EmeraldButton';
 import { Dashboard } from './Dashboard';
 
 const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="portfolio-canvas relative min-h-screen">
-    <AmbientBackground />
     <div className="relative z-10">{children}</div>
   </div>
 );

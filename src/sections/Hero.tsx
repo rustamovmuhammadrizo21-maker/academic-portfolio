@@ -8,7 +8,7 @@ import { EmeraldButton } from '../components/ui/EmeraldButton';
 import { SplitText } from '../components/motion/SplitText';
 import { Magnetic } from '../components/motion/Magnetic';
 import { CountUp } from '../components/motion/CountUp';
-import { ParticleField } from '../components/motion/ParticleField';
+import { ParticlesBackground } from '../components/motion/ParticlesBackground';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -49,8 +49,12 @@ export const Hero: React.FC = () => {
       ref={ref}
       className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 sm:pt-32"
     >
-      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-      <ParticleField className="absolute inset-0 h-full w-full opacity-70" />
+      <ParticlesBackground />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%]"
+        style={{ background: 'radial-gradient(ellipse 60% 70% at 50% 100%, var(--accent-glow), transparent 70%)' }}
+      />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:gap-10 lg:px-8">
         <motion.div style={{ y: contentY, opacity: contentOpacity }}>

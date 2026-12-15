@@ -4,7 +4,6 @@ import { useLanguage } from '../hooks/useLanguage';
 import { Navbar, type NavItem } from '../components/navigation/Navbar';
 import { Footer } from '../components/navigation/Footer';
 import { ScrollProgress } from '../components/motion/ScrollProgress';
-import { AmbientBackground } from '../components/ui/AmbientBackground';
 import { Hero } from '../sections/Hero';
 import { About } from '../sections/About';
 import { Education } from '../sections/Education';
@@ -55,7 +54,6 @@ export const HomePage: React.FC = () => {
   return (
     <div className="portfolio-canvas relative min-h-screen overflow-x-clip">
       <ScrollProgress />
-      <AmbientBackground />
       <Navbar items={navItems} name={l(data.profile.fullName)} />
       <main className="relative z-10">
         <Hero />

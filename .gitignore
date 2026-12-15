@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.local
 .firebase/
+
+# TypeScript build cache
+*.tsbuildinfo
