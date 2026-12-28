@@ -3,7 +3,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { usePortfolio } from '../hooks/usePortfolio';
 import { Section } from '../components/ui/Section';
 import { SectionHeader } from '../components/ui/SectionHeader';
-import { Reveal } from '../components/motion/Reveal';
+import { Drop } from '../components/motion/Build';
 import { Modal } from '../components/ui/Modal';
 import type { AchievementItem } from '../types/portfolio';
 
@@ -29,13 +29,15 @@ export const Achievements: React.FC = () => {
       <SectionHeader title={t.achievements.title} subtitle={t.achievements.subtitle} />
       <div className="border-t border-border-subtle">
         {groups.map(([year, items]) => (
-          <Reveal key={year || 'none'} className="grid gap-x-10 border-b border-border-subtle py-6 sm:grid-cols-[5rem_1fr]">
-            <p className="mb-3 text-2xl font-bold tabular-nums text-text-primary sm:mb-0 sm:pt-0.5 sm:text-xl">{year}</p>
+          <div key={year || 'none'} className="grid gap-x-10 border-b border-border-subtle py-6 sm:grid-cols-[5rem_1fr]">
+            <Drop>
+              <p className="mb-3 text-2xl font-bold tabular-nums text-text-primary sm:mb-0 sm:pt-0.5 sm:text-xl">{year}</p>
+            </Drop>
             <ul className="space-y-5">
               {items.map((a) => {
                 const meta = [l(a.issuerOrEvent), l(a.description)].filter(Boolean);
                 return (
-                  <li key={a.id} className="flex items-start gap-4">
+                  <Drop as="li" key={a.id} innerClassName="flex items-start gap-4">
                     <div className="min-w-0 flex-1">
                       <h3 className="text-base font-semibold leading-snug text-text-primary sm:text-[17px]">
                         {l(a.title)}
@@ -59,11 +61,11 @@ export const Achievements: React.FC = () => {
                         <img src={a.imageUrl} alt="" loading="lazy" className="h-14 w-20 object-cover" />
                       </button>
                     )}
-                  </li>
+                  </Drop>
                 );
               })}
             </ul>
-          </Reveal>
+          </div>
         ))}
       </div>
 

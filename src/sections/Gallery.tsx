@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { usePortfolio } from '../hooks/usePortfolio';
 import { Section } from '../components/ui/Section';
+import { Drop } from '../components/motion/Build';
 import { SectionHeader } from '../components/ui/SectionHeader';
 
 export const Gallery: React.FC = () => {
@@ -48,18 +49,14 @@ export const Gallery: React.FC = () => {
 
       <div className="columns-2 gap-4 md:columns-3 [&>*]:mb-4">
         {gallery.map((photo, i) => (
+          <Drop key={photo.id} size="lg" className="break-inside-avoid">
           <motion.button
-            key={photo.id}
             type="button"
             onClick={() => {
               setDirection(0);
               setIndex(i);
             }}
             className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-border-subtle bg-[var(--surface-elevated)]"
-            initial={{ opacity: 0, y: 40, scale: 0.95 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: '0px 0px -6% 0px' }}
-            transition={{ duration: 0.7, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ y: -4 }}
           >
             <img
@@ -75,6 +72,7 @@ export const Gallery: React.FC = () => {
               </span>
             )}
           </motion.button>
+          </Drop>
         ))}
       </div>
 

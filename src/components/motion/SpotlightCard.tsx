@@ -58,7 +58,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       style={useTilt ? { rotateX, rotateY, transformPerspective: 900 } : undefined}
-      className={`spotlight-card glass-card glass-card-interactive relative rounded-2xl ${paddingMap[padding]} ${className}`}
+      className={`spotlight-card ${useTilt ? 'tilt-card ' : ''}glass-card glass-card-interactive relative rounded-2xl ${paddingMap[padding]} ${className}`}
       {...(rest as React.ComponentProps<typeof motion.div>)}
     >
       <span className="spotlight-glow" aria-hidden="true" />

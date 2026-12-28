@@ -6,6 +6,7 @@ import { usePortfolio } from '../hooks/usePortfolio';
 import { Section } from '../components/ui/Section';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { SpotlightCard } from '../components/motion/SpotlightCard';
+import { Drop } from '../components/motion/Build';
 import { Modal } from '../components/ui/Modal';
 import { Badge } from '../components/ui/Badge';
 import type { CertificateItem } from '../types/portfolio';
@@ -25,15 +26,8 @@ export const Certificates: React.FC = () => {
       />
 
       <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {certificates.map((c, i) => (
-          <motion.div
-            key={c.id}
-            initial={{ opacity: 0, y: 40, rotateX: 18 }}
-            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-            viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-            transition={{ duration: 0.8, delay: (i % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            style={{ transformPerspective: 1000 }}
-          >
+        {certificates.map((c) => (
+          <Drop key={c.id} size="lg">
             <SpotlightCard tilt padding="none" className="group flex flex-col">
               <button
                 type="button"
@@ -87,7 +81,7 @@ export const Certificates: React.FC = () => {
                 )}
               </div>
             </SpotlightCard>
-          </motion.div>
+          </Drop>
         ))}
       </div>
 

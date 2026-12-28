@@ -5,7 +5,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { usePortfolio } from '../hooks/usePortfolio';
 import { Section } from '../components/ui/Section';
 import { SectionHeader } from '../components/ui/SectionHeader';
-import { Reveal } from '../components/motion/Reveal';
+import { Drop } from '../components/motion/Build';
 
 function splitParagraphs(text: string): string[] {
   return text
@@ -23,7 +23,7 @@ const AboutBlock: React.FC<{ title: string; text: string; readMore: string; read
   const [open, setOpen] = useState(false);
   const [first, ...rest] = splitParagraphs(text);
   return (
-    <div className="grid gap-2 border-t border-border-subtle py-7 sm:grid-cols-[13rem_1fr] sm:gap-10">
+    <Drop className="border-t border-border-subtle" innerClassName="grid gap-2 py-7 sm:grid-cols-[13rem_1fr] sm:gap-10">
       <h3 className="text-base font-semibold text-text-primary">{title}</h3>
       <div className="max-w-[65ch] text-[15px] leading-relaxed text-text-secondary">
         <p>{first}</p>
@@ -56,7 +56,7 @@ const AboutBlock: React.FC<{ title: string; text: string; readMore: string; read
           </button>
         )}
       </div>
-    </div>
+    </Drop>
   );
 };
 
@@ -76,7 +76,7 @@ export const About: React.FC = () => {
   return (
     <Section id="about">
       <SectionHeader title={t.about.title} subtitle={t.about.subtitle} />
-      <Reveal className="border-b border-border-subtle">
+      <div className="border-b border-border-subtle">
         {blocks.map((b) => (
           <AboutBlock
             key={b.key}
@@ -86,7 +86,7 @@ export const About: React.FC = () => {
             readLess={t.about.readLess}
           />
         ))}
-      </Reveal>
+      </div>
     </Section>
   );
 };

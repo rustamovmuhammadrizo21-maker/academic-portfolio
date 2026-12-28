@@ -6,6 +6,7 @@ import { usePortfolio } from '../hooks/usePortfolio';
 import { Section, Paragraphs } from '../components/ui/Section';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { SpotlightCard } from '../components/motion/SpotlightCard';
+import { Drop } from '../components/motion/Build';
 import { Modal } from '../components/ui/Modal';
 import { Badge } from '../components/ui/Badge';
 import type { ProjectCategory, ProjectItem } from '../types/portfolio';
@@ -92,17 +93,14 @@ export const Projects: React.FC = () => {
 
       <motion.div layout className={`grid gap-5 sm:grid-cols-2 ${visible.length >= 3 ? 'lg:grid-cols-3' : 'lg:max-w-4xl'}`}>
         <AnimatePresence mode="popLayout">
-          {visible.map((project, i) => (
+          {visible.map((project) => (
             <motion.div
               key={project.id}
               layout
-              initial={{ opacity: 0, y: 30, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: '0px 0px -8% 0px' }}
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-              transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
-              <SpotlightCard padding="none" className="group flex h-full flex-col">
+              <Drop size="lg" className="h-full" innerClassName="h-full">
+              <SpotlightCard tilt padding="none" className="group flex h-full flex-col">
                 {/* Brauzer oynasi ko'rinishidagi sayt surati — bosilsa jonli sayt ochiladi */}
                 <div className="overflow-hidden rounded-t-2xl border-b border-border-subtle bg-[var(--surface-elevated)]">
                   <div className="flex items-center gap-2 border-b border-border-subtle px-3 py-2">
@@ -189,6 +187,7 @@ export const Projects: React.FC = () => {
                   </div>
                 </div>
               </SpotlightCard>
+              </Drop>
             </motion.div>
           ))}
         </AnimatePresence>

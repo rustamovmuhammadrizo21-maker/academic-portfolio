@@ -6,7 +6,7 @@ import { usePortfolio } from '../hooks/usePortfolio';
 import { Section } from '../components/ui/Section';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { SpotlightCard } from '../components/motion/SpotlightCard';
-import { Reveal } from '../components/motion/Reveal';
+import { Drop } from '../components/motion/Build';
 import { Badge } from '../components/ui/Badge';
 
 export const Education: React.FC = () => {
@@ -33,7 +33,7 @@ export const Education: React.FC = () => {
           aria-hidden="true"
         />
 
-        {education.map((item, idx) => (
+        {education.map((item) => (
           <li key={item.id} className="relative pl-8 sm:pl-12">
             <motion.span
               className={`absolute -left-[7px] top-7 h-[15px] w-[15px] rounded-full border-2 border-accent-primary bg-[var(--bg-primary)] ${
@@ -44,7 +44,7 @@ export const Education: React.FC = () => {
               viewport={{ once: true }}
               transition={{ type: 'spring', stiffness: 300, damping: 18, delay: 0.1 }}
             />
-            <Reveal x={-30} y={0} delay={idx * 0.05}>
+            <Drop size="lg">
               <SpotlightCard>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
@@ -103,7 +103,7 @@ export const Education: React.FC = () => {
                   </div>
                 )}
               </SpotlightCard>
-            </Reveal>
+            </Drop>
           </li>
         ))}
       </ol>

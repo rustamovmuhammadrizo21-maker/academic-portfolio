@@ -4,9 +4,9 @@ import { ArrowRight, Mail, MapPin } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { usePortfolio } from '../hooks/usePortfolio';
 import { EmeraldButton } from '../components/ui/EmeraldButton';
+import { BuildPhoto, BuildText } from '../components/motion/Build';
+import { Tilt3D } from '../components/motion/Tilt3D';
 import { ParticlesBackground } from '../components/motion/ParticlesBackground';
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 function initials(name: string) {
   return name
@@ -20,10 +20,15 @@ function initials(name: string) {
 const scrollTo = (id: string) =>
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 14 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, delay, ease: EASE },
+/** Blok tepadan 3D egilib tushadi va joyiga o'rnashadi */
+const drop = (delay: number, height = 70) => ({
+  initial: { opacity: 0, y: -height, rotateX: 60 },
+  animate: { opacity: 1, y: 0, rotateX: 0 },
+  style: { transformPerspective: 1000, transformOrigin: '50% 0%' },
+  transition: {
+    default: { type: 'spring' as const, stiffness: 190, damping: 18, delay },
+    opacity: { duration: 0.2, delay },
+  },
 });
 
 export const Hero: React.FC = () => {
@@ -48,7 +53,7 @@ export const Hero: React.FC = () => {
         <div>
           {l(profile.location) && (
             <motion.p
-              {...fadeUp(0.05)}
+              {...drop(0.05, 40)}
               className="mb-4 flex items-center gap-1.5 text-sm text-text-secondary"
             >
               <MapPin className="h-4 w-4 text-accent-primary" />
@@ -56,25 +61,25 @@ export const Hero: React.FC = () => {
             </motion.p>
           )}
 
-          <motion.h1
-            {...fadeUp(0.12)}
+          <h1
+            aria-label={name}
             className="mb-4 text-[2.5rem] font-bold leading-[1.05] tracking-tight text-text-primary sm:text-6xl"
           >
-            {name}
-          </motion.h1>
+            <BuildText text={name} delay={0.1} />
+          </h1>
 
-          <motion.p {...fadeUp(0.22)} className="mb-5 text-lg font-semibold text-accent-primary sm:text-xl">
+          <motion.p {...drop(0.38)} className="mb-5 text-lg font-semibold text-accent-primary sm:text-xl">
             {l(profile.headline)}
           </motion.p>
 
           <motion.p
-            {...fadeUp(0.3)}
+            {...drop(0.48)}
             className="mb-8 max-w-[60ch] text-[15px] leading-relaxed text-text-secondary sm:text-base"
           >
             {l(profile.shortBio)}
           </motion.p>
 
-          <motion.div {...fadeUp(0.38)} className="flex flex-wrap items-center gap-3">
+          <motion.div {...drop(0.56)} className="flex flex-wrap items-center gap-3">
             <EmeraldButton
               size="lg"
               icon={<ArrowRight className="h-4 w-4" />}
@@ -94,42 +99,31 @@ export const Hero: React.FC = () => {
           </motion.div>
 
           {facts.length > 0 && (
-            <motion.dl
-              {...fadeUp(0.48)}
+            <dl
               className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-border-subtle border-y border-border-subtle"
             >
-              {facts.map((f) => (
-                <div key={f.id} className="px-3 py-4 first:pl-0 sm:px-5">
+              {facts.map((f, i) => (
+                <motion.div key={f.id} {...drop(0.64 + i * 0.07, 110)} className="px-3 py-4 first:pl-0 sm:px-5">
                   <dd className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">{f.value}</dd>
                   <dt className="mt-1 text-xs leading-snug text-text-secondary sm:text-[13px]">{l(f.label)}</dt>
-                </div>
+                </motion.div>
               ))}
-            </motion.dl>
+            </dl>
           )}
         </div>
 
         {/* Rasm va qisqa ma'lumot */}
-        <motion.div
+        <Tilt3D
           className="order-first mx-auto w-full max-w-[15rem] sm:max-w-[18rem] lg:order-none lg:max-w-[22rem]"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
         >
-          <div className="overflow-hidden rounded-[24px] border lg:rounded-[28px] border-border-subtle bg-[var(--surface-card)] shadow-glass">
-            <div className="aspect-[4/5] w-full bg-[var(--surface-elevated)]">
+          <div className="rounded-[24px] border lg:rounded-[28px] border-border-subtle bg-[var(--surface-card)] shadow-glass">
               {profile.avatarUrl ? (
-                <img
-                  src={profile.avatarUrl}
-                  alt={`${name} — ${t.hero.avatarAlt}`}
-                  className="h-full w-full object-cover"
-                  loading="eager"
-                />
+                <BuildPhoto src={profile.avatarUrl} alt={`${name} — ${t.hero.avatarAlt}`} />
               ) : (
-                <div className="flex h-full w-full items-center justify-center">
+                <div className="flex aspect-[4/5] w-full items-center justify-center">
                   <span className="text-6xl font-bold text-accent-primary">{initials(name)}</span>
                 </div>
               )}
-            </div>
             {highlights.length > 0 && (
               <dl className="hidden divide-y divide-border-subtle px-5 py-1 lg:block">
                 {highlights.map((h) => (
@@ -141,7 +135,7 @@ export const Hero: React.FC = () => {
               </dl>
             )}
           </div>
-        </motion.div>
+        </Tilt3D>
       </div>
     </section>
   );
