@@ -6,13 +6,86 @@ import { motion, useInView, useReducedMotion } from 'framer-motion';
  * Faqat transform va opacity ishlatiladi, shuning uchun sahifa qotmaydi.
  */
 
-/* Bir vaqtda ko'ringan bloklar navbat bilan tushadi, yakka ko'ringani esa kutmaydi. */
-let nextSlot = 0;
-function takeSlot() {
-  const now = performance.now();
-  const at = Math.min(Math.max(now, nextSlot), now + 420);
-  nextSlot = at + 75;
-  return (at - now) / 1000;
+/**
+ * Umumiy navbat: ekranga kirgan bo'laklar sahifadagi tartibi bo'yicha birin-ketin tushadi.
+ * Tez surilib, tepada qolib ketgan bo'laklar kutmasdan joyiga qo'yiladi.
+ */
+interface Turn {
+  el: HTMLElement;
+  /** Keyingi bo'lakkacha tanaffus, ms */
+  gap: number;
+  go: () => void;
+}
+let waiting: Turn[] = [];
+let timer: ReturnType<typeof setTimeout> | null = null;
+
+function step() {
+  waiting = waiting.filter((t) => {
+    if (t.el.getBoundingClientRect().bottom >= 0) return true;
+    t.go();
+    return false;
+  });
+  waiting.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  const next = waiting.shift();
+  if (!next) {
+    timer = null;
+    return;
+  }
+  next.go();
+  // navbat uzaysa sur'at tezlashadi: odam bo'sh joyga qarab qolmasin
+  const pace = waiting.length > 8 ? 0.5 : waiting.length > 4 ? 0.75 : 1;
+  timer = setTimeout(step, next.gap * pace);
+}
+
+/** Karta yaqinlashganda rasmlarini oldindan yuklaydi: tushayotganda o'lchami sakramasin. */
+function useImagesReady(ref: React.RefObject<HTMLElement>, needed: boolean) {
+  const near = useInView(ref, { once: true, margin: '200px 0px 900px 0px' });
+  const [ready, setReady] = useState(!needed);
+
+  useEffect(() => {
+    if (ready || !near || !ref.current) return;
+    let live = true;
+    const done = () => live && setReady(true);
+    const loads = [...ref.current.querySelectorAll('img')].map((img) => {
+      img.loading = 'eager';
+      return img.decode().catch(() => undefined);
+    });
+    void Promise.all(loads).then(done);
+    const limit = setTimeout(done, 2500); // sekin internetda ham karta yashirin qolmaydi
+    return () => {
+      live = false;
+      clearTimeout(limit);
+    };
+  }, [near, ready, ref]);
+
+  return ready;
+}
+
+function useTurn(ref: React.RefObject<HTMLElement>, gap: number, queued = true, big = false) {
+  const ready = useImagesReady(ref, big);
+  // yirik karta ancak ekranga yetarlicha kirganda tushadi, aks holda tushishi ko'rinmay qoladi
+  const seen = useInView(ref, { once: true, margin: big ? '0px 0px -22% 0px' : '0px 0px -10% 0px' });
+  const inView = seen && ready;
+  const reduce = useReducedMotion();
+  const [on, setOn] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!inView || on || !el) return;
+    if (reduce || !queued) {
+      setOn(true);
+      return;
+    }
+    const turn: Turn = { el, gap, go: () => setOn(true) };
+    waiting.push(turn);
+    // qisqa kutish: bir kadrda ko'ringanlar avval tartiblanib olsin
+    if (!timer) timer = setTimeout(step, 40);
+    return () => {
+      waiting = waiting.filter((t) => t !== turn);
+    };
+  }, [inView, on, reduce, queued, gap, ref]);
+
+  return on;
 }
 
 interface DropProps {
@@ -28,24 +101,18 @@ interface DropProps {
 
 export const Drop: React.FC<DropProps> = ({ children, as: Tag = 'div', className, innerClassName, size = 'sm' }) => {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -8% 0px' });
-  const [delay, setDelay] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (inView) setDelay((d) => d ?? takeSlot());
-  }, [inView]);
-
   const big = size === 'lg';
+  const on = useTurn(ref, big ? 420 : 190, true, big);
   return (
     <Tag ref={ref as never} className={className}>
       <motion.div
         className={innerClassName}
         style={{ transformPerspective: 1100, transformOrigin: '50% 0%' }}
-        initial={{ opacity: 0, y: big ? -150 : -64, rotateX: big ? 48 : 58 }}
-        animate={delay === null ? undefined : { opacity: 1, y: 0, rotateX: 0 }}
+        initial={{ opacity: 0, y: big ? -90 : -64, rotateX: big ? 24 : 58 }}
+        animate={on ? { opacity: 1, y: 0, rotateX: 0 } : undefined}
         transition={{
-          default: { type: 'spring', stiffness: big ? 130 : 190, damping: big ? 16 : 19, delay: delay ?? 0 },
-          opacity: { duration: 0.22, delay: delay ?? 0 },
+          default: { type: 'spring', stiffness: big ? 105 : 160, damping: big ? 19 : 18 },
+          opacity: { duration: big ? 0.35 : 0.22 },
         }}
       >
         {children}
@@ -55,9 +122,13 @@ export const Drop: React.FC<DropProps> = ({ children, as: Tag = 'div', className
 };
 
 /** Harflar tepadan birma-bir tushib so'zni quradi. Ota element aria-label olishi kerak. */
-export const BuildText: React.FC<{ text: string; delay?: number }> = ({ text, delay = 0 }) => {
+export const BuildText: React.FC<{ text: string; delay?: number; queued?: boolean }> = ({
+  text,
+  delay = 0,
+  queued = false,
+}) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -8% 0px' });
+  const on = useTurn(ref, 420, queued);
   const words = text.split(/\s+/).filter(Boolean);
   const total = words.join('').length;
   let n = 0;
@@ -75,7 +146,7 @@ export const BuildText: React.FC<{ text: string; delay?: number }> = ({ text, de
                   className="inline-block"
                   style={{ transformPerspective: 500, transformOrigin: '50% 100%' }}
                   initial={{ opacity: 0, y: '-1.3em', rotateX: 80 }}
-                  animate={inView ? { opacity: 1, y: 0, rotateX: 0 } : undefined}
+                  animate={on ? { opacity: 1, y: 0, rotateX: 0 } : undefined}
                   transition={{
                     default: { type: 'spring', stiffness: 260, damping: 17, delay: at },
                     opacity: { duration: 0.12, delay: at },

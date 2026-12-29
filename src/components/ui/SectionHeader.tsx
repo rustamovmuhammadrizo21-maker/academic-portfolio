@@ -16,7 +16,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({ title, subtitle, a
   return (
     <header className={`mb-8 max-w-2xl sm:mb-10 ${center ? 'mx-auto text-center' : 'text-left'}`}>
       <h2 aria-label={title} className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">
-        <BuildText text={title} />
+        <BuildText text={title} queued />
       </h2>
       {subtitle && (
         <Drop>

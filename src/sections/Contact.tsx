@@ -5,7 +5,6 @@ import { usePortfolio } from '../hooks/usePortfolio';
 import { Section } from '../components/ui/Section';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Drop } from '../components/motion/Build';
-import { BrickLogo } from '../components/three/BrickLogo';
 import { SOCIAL_ICONS, normalizeSocialUrl } from '../components/social/icons';
 import { ParticlesBackground } from '../components/motion/ParticlesBackground';
 
@@ -29,14 +28,13 @@ export const Contact: React.FC = () => {
   return (
     <Section id="contact">
       {/* NeuroVortex'dagi "Bizning maqsad" bloki uslubida: qora panel, zarrachalar va pastki zumrad nur */}
-      <div className="relative mb-10 overflow-hidden rounded-[28px] border border-border-subtle bg-black px-6 pb-4 sm:mb-14 sm:px-10 sm:pb-6">
+      <div className="relative mb-10 flex min-h-[320px] items-center justify-center overflow-hidden rounded-[28px] border border-border-subtle bg-black px-6 py-16 sm:mb-14 sm:px-10 sm:py-20">
         <ParticlesBackground tone="dark" fade={false} />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4"
           style={{ background: 'radial-gradient(ellipse 55% 65% at 50% 100%, rgba(16,185,129,0.28), transparent 70%)' }}
         />
-        <BrickLogo className="relative mx-auto h-[264px] w-full max-w-2xl sm:h-[344px]" />
         <div className="relative [&_h2]:text-white [&_p]:text-neutral-300">
           <SectionHeader title={t.contact.title} subtitle={t.contact.subtitle} align="center" />
         </div>
