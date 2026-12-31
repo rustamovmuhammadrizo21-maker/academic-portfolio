@@ -152,7 +152,7 @@ export const SCHEMAS: CollectionSchema[] = [
       },
       { key: 'technologies', label: 'Texnologiyalar', type: 'tags', placeholder: 'React, Python, Firebase', hint: 'Vergul bilan ajrating.' },
       { key: 'githubUrl', label: 'GitHub havolasi', type: 'url' },
-      { key: 'liveDemoUrl', label: 'Jonli demo havolasi', type: 'url' },
+      { key: 'liveDemoUrl', label: 'Sayt havolasi', type: 'url' },
       { key: 'thumbnailUrl', label: 'Loyiha rasmi / skrinshot', type: 'image', folder: 'projects' },
       { key: 'featured', label: 'Tanlangan loyiha (birinchi ko‘rsatiladi)', type: 'boolean' },
     ],

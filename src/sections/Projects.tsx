@@ -91,7 +91,7 @@ export const Projects: React.FC = () => {
         </motion.div>
       )}
 
-      <motion.div layout className={`grid gap-5 sm:grid-cols-2 ${visible.length >= 3 ? 'lg:grid-cols-3' : 'lg:max-w-4xl'}`}>
+      <motion.div layout className={`grid gap-5 sm:grid-cols-2 ${visible.length === 4 ? '' : visible.length >= 3 ? 'lg:grid-cols-3' : 'lg:max-w-4xl'}`}>
         <AnimatePresence mode="popLayout">
           {visible.map((project) => (
             <motion.div
